@@ -54,7 +54,6 @@ public class AntigravityCleanupForm : Form
         mainTable.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));  
         this.Controls.Add(mainTable);
 
-        // --- Title Bar ---
         pnlTitleBar = new Panel();
         pnlTitleBar.Dock = DockStyle.Fill;
         pnlTitleBar.BackColor = Color.FromArgb(30, 30, 45);
@@ -87,7 +86,6 @@ public class AntigravityCleanupForm : Form
         btnClose.Click += (s, e) => Application.Exit();
         pnlTitleBar.Controls.Add(btnClose);
 
-        // --- Option Tiles ---
         pnlOptions = new FlowLayoutPanel();
         pnlOptions.Dock = DockStyle.Fill;
         pnlOptions.Padding = new Padding(25, 15, 25, 15);
@@ -95,7 +93,6 @@ public class AntigravityCleanupForm : Form
         pnlOptions.Margin = new Padding(0);
         mainTable.Controls.Add(pnlOptions, 0, 1);
 
-        // [ICONS FIX] 分離圖示與文字，改用正確的碼點與字體渲染
         chkVideo = new ModernCheckBox("\uE116", "錄影影片", true); chkVideo.Description = "移除瀏覽器操作 WebP 紀錄";
         chkLogs  = new ModernCheckBox("\uE8A5", "系統日誌", true); chkLogs.Description = "清空執行過程除錯紀錄";
         chkMedia = new ModernCheckBox("\uEB9F", "暫存媒體", true); chkMedia.Description = "清除會話暫存圖像與資源";
@@ -104,7 +101,6 @@ public class AntigravityCleanupForm : Form
 
         pnlOptions.Controls.AddRange(new Control[] { chkVideo, chkLogs, chkMedia, chkState, chkCache });
 
-        // --- Log Area ---
         Panel pnlBottom = new Panel();
         pnlBottom.Dock = DockStyle.Fill;
         pnlBottom.Padding = new Padding(25, 10, 25, 15);
@@ -386,11 +382,8 @@ public class ModernCheckBox : Control {
         using (SolidBrush b = new SolidBrush(bg)) e.Graphics.FillRectangle(b, ClientRectangle);
         using (Pen p = new Pen(_checked ? Color.Cyan : Color.FromArgb(60,60,70), 1)) e.Graphics.DrawRectangle(p, 0, 0, Width-1, Height-1);
         
-        // --- [CORRECTION] 分離字體渲染 ---
         using (SolidBrush b = new SolidBrush(_checked ? Color.Cyan : Color.White)) {
-            // 圖示 (Segoe MDL2 Assets)
             e.Graphics.DrawString(_icon, new Font("Segoe MDL2 Assets", 10), b, 10, 12);
-            // 標題 (Segoe UI)
             e.Graphics.DrawString(_title, new Font("Segoe UI", 9, FontStyle.Bold), b, 32, 14);
         }
         
